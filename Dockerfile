@@ -19,6 +19,10 @@ COPY backend /app/backend
 COPY skills /app/skills
 COPY render-start.sh /app/render-start.sh
 
+RUN apt-get update \
+  && apt-get install -y --no-install-recommends curl git \
+  && rm -rf /var/lib/apt/lists/*
+
 RUN chmod +x /app/render-start.sh \
     && useradd --create-home --uid 10001 appuser \
     && chown -R appuser:appuser /app
