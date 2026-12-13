@@ -17,7 +17,6 @@ RUN pip install -r /app/backend/requirements.txt
 
 COPY backend /app/backend
 COPY skills /app/skills
-COPY data/transcripts /app/data/transcripts
 COPY render-start.sh /app/render-start.sh
 
 RUN chmod +x /app/render-start.sh \
