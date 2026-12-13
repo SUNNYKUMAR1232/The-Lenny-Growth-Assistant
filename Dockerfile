@@ -9,7 +9,7 @@ ENV PYTHONUNBUFFERED=1 \
 WORKDIR /app
 
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends curl \
+    && apt-get install -y --no-install-recommends curl git \
     && rm -rf /var/lib/apt/lists/*
 
 COPY backend/requirements.txt /app/backend/requirements.txt
@@ -19,12 +19,9 @@ COPY backend /app/backend
 COPY skills /app/skills
 COPY render-start.sh /app/render-start.sh
 
-RUN apt-get update \
-  && apt-get install -y --no-install-recommends curl git \
-  && rm -rf /var/lib/apt/lists/*
-
-RUN chmod +x /app/render-start.sh \
-    && useradd --create-home --uid 10001 appuser \
+RUN useradd --create-home --uid 10001 appuser \
+    && mkdir -p /app/data/transcripts \
+    && chmod +x /app/render-start.sh \
     && chown -R appuser:appuser /app
 
 ENV TRANSCRIPTS_DIR=/app/data/transcripts \
